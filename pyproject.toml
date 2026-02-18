@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "backboard-usage"
-version = "0.1.0"
+version = "0.2.3"
 description = "Live token and cost visibility for Backboard apps. Run the server, open the UI, see usage in real time."
 readme = "README.md"
 license = "MIT"
@@ -21,7 +21,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "websockets>=12.0",
+    "websockets>=12.0,<16",
 ]
 
 [project.optional-dependencies]

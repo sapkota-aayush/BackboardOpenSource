@@ -1,12 +1,26 @@
 """
 Backboard Usage — live token and cost visibility for Backboard apps.
 
-Use with the Backboard SDK: send usage (tokens, cost, by agent/model) to the
-local usage server and view it in the UI at http://localhost:8766.
-
   pip install backboard-usage
-  backboard-usage-server   # start UI + WebSocket server
-  # In your app: connect to ws://localhost:8765 and send usage JSON.
+  backboard-usage-server   # start server, open http://localhost:8766
+
+  In your Backboard app:
+    from backboard_usage import UsageTracker
+    tracker = UsageTracker()
+    response = await client.add_message(...)
+    await tracker.record(response, agent="Idea Analyzer")
+    await tracker.finish()
+
+  Or use context manager:
+    async with UsageTracker() as tracker:
+        await tracker.record(response, agent="Agent Name")
+
+  Or for sync (Streamlit etc):
+    from backboard_usage import run_with_tracker
+    result = run_with_tracker(my_async_flow)(prompt)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.3"
+from backboard_usage.tracker import UsageTracker, run_with_tracker
+
+__all__ = ["UsageTracker", "run_with_tracker", "__version__"]

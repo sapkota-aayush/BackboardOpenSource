@@ -27,8 +27,20 @@ dist = root / "dist"
 if not dist.exists():
     print("Error: dist/ not found. Run: python -m build", file=sys.stderr)
     sys.exit(1)
-files = [str(f) for f in dist.iterdir() if f.suffix in (".whl", ".gz")]
+# Only upload current version (ignore old builds in dist/)
+pyproject = root / "pyproject.toml"
+version = "0.2.0"
+if pyproject.exists():
+    m = re.search(r'version\s*=\s*["\']([^"\']+)["\']', pyproject.read_text())
+    if m:
+        version = m.group(1)
+files = [
+    str(f)
+    for f in dist.iterdir()
+    if f.suffix in (".whl", ".gz")
+    and (f"-{version}-" in f.name or f"-{version}.tar" in f.name)
+]
 if not files:
-    print("Error: no .whl or .tar.gz in dist/", file=sys.stderr)
+    print(f"Error: no dist files for version {version} in dist/. Run: python -m build", file=sys.stderr)
     sys.exit(1)
 subprocess.run([sys.executable, "-m", "twine", "upload"] + files, env=env, check=True)

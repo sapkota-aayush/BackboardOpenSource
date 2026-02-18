@@ -8,6 +8,7 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 
 import websockets
+from websockets.exceptions import ConnectionClosed, ConnectionClosedError
 
 UI_WS_PORT = 8765
 UI_HTTP_PORT = 8766
@@ -41,6 +42,8 @@ async def _ws_handler(ws):
                 except Exception:
                     dead.add(client)
             _ws_clients.difference_update(dead)
+    except (ConnectionClosed, ConnectionClosedError):
+        pass
     finally:
         _ws_clients.discard(ws)
 

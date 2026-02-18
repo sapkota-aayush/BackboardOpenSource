@@ -5,6 +5,15 @@ Live token and cost visibility for [Backboard](https://backboard.io) apps. See u
 - **PyPI:** [backboard-usage](https://pypi.org/project/backboard-usage/)
 - **Docs:** This README and the [Wire format](#wire-format) below. For more examples, clone this repo and see the [examples](examples/) folder.
 
+### Quick start
+
+```bash
+pip install backboard-usage
+backboard-usage-server    # Terminal 1; open http://localhost:8766
+```
+
+In your app: `from backboard_usage import UsageTracker` → create tracker → `await tracker.record(response, agent="Name")` → `await tracker.finish()`
+
 ---
 
 ## After you install the package
@@ -29,10 +38,43 @@ In your browser open: **http://localhost:8766**
 
 You’ll see the usage dashboard (empty until your app sends data).
 
-### 3. Send usage from your app
+### 3. Add a few lines to your Backboard app
 
-Your Backboard app (or any script) must connect to **`ws://localhost:8765`** and send JSON in the [wire format](#wire-format).  
-The UI updates in real time. When a run finishes, send a `"done"` event; the run is then added to **Run history** (last 10 runs).
+**Basic usage** (~5 lines):
+
+```python
+from backboard_usage import UsageTracker
+
+tracker = UsageTracker()
+response = await client.add_message(...)
+await tracker.record(response, agent="Idea Analyzer")  # repeat per agent
+await tracker.finish()
+```
+
+**Context manager** (finish called automatically):
+
+```python
+async with UsageTracker() as tracker:
+    response = await client.add_message(...)
+    await tracker.record(response, agent="Agent Name")
+```
+
+**Sync apps (Streamlit, etc.):**
+
+```python
+from backboard_usage import run_with_tracker
+
+async def my_flow(tracker, prompt):
+    response = await client.add_message(prompt)
+    await tracker.record(response, agent="Analyzer")
+    return response
+
+result = run_with_tracker(my_flow)("Hello")
+```
+
+Open http://localhost:8766 to see agents and token usage. If the server isn’t running, the app still runs; a warning is logged.
+
+---
 
 **Optional:** To try the UI without writing an app, clone this repo and run:
 
@@ -93,6 +135,17 @@ Clone this repo and run **`examples/demo_usage.py`** (with the server and http:/
 | Variable       | Default               | Description                 |
 |----------------|-----------------------|-----------------------------|
 | `USAGE_WS_URL` | `ws://localhost:8765` | WebSocket URL for your app. |
+
+---
+
+## Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| No agents in UI | Ensure `backboard-usage-server` is running and http://localhost:8766 is open before running your app. |
+| Warning: "Usage server not running" | Start `backboard-usage-server` in another terminal. The app continues without tracking. |
+| `record()` doesn't extract tokens | Use `await tracker.record_manual("Agent Name", tokens=500, cost=0.005)` instead. |
+| websockets conflict with google-genai/realtime | Run `pip install "websockets>=12.0,<16"` |
 
 ---
 
