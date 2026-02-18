@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backboard-usage"
+version = "0.1.0"
+description = "Live token and cost visibility for Backboard apps. Run the server, open the UI, see usage in real time."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Backboard Usage" }]
+keywords = ["backboard", "usage", "tokens", "cost", "observability"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "backboard-sdk",
+    "python-dotenv",
+]
+
+[project.urls]
+Homepage = "https://github.com/sapkota-aayush/BackboardOpenSource"
+Documentation = "https://github.com/sapkota-aayush/BackboardOpenSource#readme"
+Repository = "https://github.com/sapkota-aayush/BackboardOpenSource"
+
+[project.scripts]
+backboard-usage-server = "backboard_usage.server:main"
+
+[tool.setuptools.packages.find]
+include = ["backboard_usage*"]
+
+[tool.setuptools.package-data]
+backboard_usage = ["ui/**", "ui/**/*"]

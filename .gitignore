@@ -1,0 +1,10 @@
+.env
+.pypirc
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+node_modules/
+usage-ui/dist/
