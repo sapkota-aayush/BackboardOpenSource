@@ -1,5 +1,3 @@
-# For running the usage server and orchestrator from this repo:
+# For running the server and examples from this repo:
 -e .
 websockets
-python-dotenv
-backboard-sdk

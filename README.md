@@ -82,14 +82,9 @@ The UI shows **This run**, **Total (all runs)**, and **Run history**.
 
 ---
 
-## Full example (Backboard pipeline)
+## Example: try the UI without an app
 
-This repo includes an example 4-agent pipeline that sends usage as it runs:
-
-- **`orchestrator.py`** (repo root) — requires `BACKBOARD_API_KEY`. Run with the server and UI open to see live usage.
-- **`examples/demo_usage.py`** — no API key; sends fake usage so you can test the UI.
-
-See [examples/README.md](examples/README.md) for a short description of each.
+Clone this repo and run **`examples/demo_usage.py`** (with the server and http://localhost:8766 open). It sends fake usage so you can see the UI update—no Backboard API key needed. See [examples/README.md](examples/README.md).
 
 ---
 
